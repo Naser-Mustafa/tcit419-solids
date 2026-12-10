@@ -117,7 +117,8 @@
     x.addEventListener("click", function () { toastBox.remove(); toastBox = null; });
     toastBox.appendChild(x);
     document.body.appendChild(toastBox);
-    if (U.say) U.say(null, S3.NAMES[shape], true);
+    var clip = window.LAB && LAB.clips && LAB.clips[shape];
+    if (U.say && !(U.isMuted && U.isMuted())) U.say(clip ? clip.src : null, clip ? clip.text : S3.NAMES[shape], true);
   }
   function tour() {
     var host = $("scene-host"); if (!host) return;

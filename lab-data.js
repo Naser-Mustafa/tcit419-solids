@@ -43,5 +43,31 @@ window.LAB = {
    "emoji": "🧱",
    "shape": "prism"
   }
- ]
+ ],
+ "clips": {
+  "sphere": {
+   "src": "audio/ar_sphere.mp3",
+   "text": "هذه كرة. سطحها منحنٍ، وتتدحرج في كل اتجاه."
+  },
+  "cube": {
+   "src": "audio/ar_cube.mp3",
+   "text": "هذا مكعب. أوجهه كلها مربعات متساوية."
+  },
+  "pyramid": {
+   "src": "audio/ar_pyramid.mp3",
+   "text": "هذا هرم. قاعدته مربعة، وله رأس في الأعلى."
+  },
+  "cone": {
+   "src": "audio/ar_cone.mp3",
+   "text": "هذا مخروط. قاعدته دائرة، وله رأس واحد."
+  },
+  "cylinder": {
+   "src": "audio/ar_cylinder.mp3",
+   "text": "هذه أسطوانة. لها وجهان دائريان، وتتدحرج على جنبها."
+  },
+  "prism": {
+   "src": "audio/ar_prism.mp3",
+   "text": "هذا متوازي مستطيلات. أوجهه مستطيلات."
+  }
+ }
 };

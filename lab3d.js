@@ -18,11 +18,20 @@
   /* ---------- Raed speaks ---------- */
   var lastLine = "";
   function say(t) {
-    lastLine = t; $("coach-text").textContent = t;
+    lastLine = t; lastClip = null; $("coach-text").textContent = t;
     var b = $("coach"); b.classList.remove("talk"); void b.offsetWidth; b.classList.add("talk");
     if (U.say && !(U.isMuted && U.isMuted())) U.say(null, t, true);
   }
-  $("replay").addEventListener("click", function () { say(lastLine); });
+  var lastClip = null, CLIPS = LAB.clips || {};
+  function sayClip(s, extra) {   // a recorded line for a solid, if the project has one
+    var c = CLIPS[s]; if (!c) return say(thisIs(s) + "." + (extra || ""));
+    lastLine = c.text; lastClip = c.src; $("coach-text").textContent = c.text + (extra || "");
+    var b = $("coach"); b.classList.remove("talk"); void b.offsetWidth; b.classList.add("talk");
+    if (U.say && !(U.isMuted && U.isMuted())) U.say(c.src, c.text, true);
+  }
+  $("replay").addEventListener("click", function () {
+    if (lastClip && U.say && !(U.isMuted && U.isMuted())) { $("coach-text").textContent = lastLine; U.say(lastClip, lastLine, true); } else say(lastLine);
+  });
   function pop(node) { node.classList.remove("pop"); void node.offsetWidth; node.classList.add("pop"); }
   function shake(node) { node.classList.remove("shake"); void node.offsetWidth; node.classList.add("shake"); }
 
@@ -50,7 +59,7 @@
   $("go").addEventListener("click", function () { show(1); });
 
   /* ---------- 1. explore ---------- */
-  var exK = 0, seen = {}, ex = S3.mount($("ex-3d"), { shape: S3.SOLIDS[0], onTap: function () { ex.hop(); say(thisIs(S3.SOLIDS[exK]) + "."); } });
+  var exK = 0, seen = {}, ex = S3.mount($("ex-3d"), { shape: S3.SOLIDS[0], onTap: function () { ex.hop(); sayClip(S3.SOLIDS[exK]); } });
   S3.SOLIDS.forEach(function (s, i) {
     var d = el("button", "m-dot"); d.type = "button"; d.style.setProperty("--c", C[s]); d.setAttribute("aria-label", N[s]);
     d.addEventListener("click", function () { exGo(i); });
@@ -67,7 +76,7 @@
       $("ex-done").hidden = false;
       if (!stars[1]) { say("رائع! تعرّفت على المجسّمات الستة. " + thisIs(s) + "."); earn(1); return; }
     }
-    say(thisIs(s) + ". اسحب" + it_(s) + " بإصبعك لتدوّر" + it_(s) + "." + (left ? " ثم اضغط السهم." : ""));
+    sayClip(s, left ? " اسحب" + it_(s) + " بإصبعك، ثم اضغط السهم." : "");
   }
   $("ex-prev").addEventListener("click", function () { exGo(exK - 1); });
   $("ex-next").addEventListener("click", function () { exGo(exK + 1); });
