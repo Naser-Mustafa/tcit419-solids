@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مهمة رائد في مختبر المجسّمات</title>
+<meta name="description" content="أربع محطات: تعرّف على المجسّمات الستة، وعُدّ أوجهها، واكتشف هل تتدحرج، ثم حمّل المركبة.">
+<meta name="theme-color" content="#f3f7fb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" data-fonts href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="enhance3d.css">
+</head>
+<body data-mode="lab" class="lab-page">
+<div class="deco" id="deco" aria-hidden="true"></div>
+<main class="wrap">
+  <header class="top">
+    <p class="brand" data-brand></p>
+    <button class="icon-btn" id="mute" type="button"></button>
+  </header>
+
+  <!-- start -->
+  <section class="card m-intro" id="intro">
+    <p class="kicker">مهمة رائد</p>
+    <h1 class="h1" id="l-title">مختبر المجسّمات</h1>
+    <canvas class="s3d m-hero" id="intro-3d" role="img" aria-label="مجسّم يدور"></canvas>
+    <div class="hello">
+      <span class="who emoji" aria-hidden="true">🧑‍🚀</span>
+      <p class="bubble" id="l-lead">أنا رائد! مركبتي تحتاج مساعدتك في أربع محطات.</p>
+    </div>
+    <ol class="m-preview">
+      <li><span class="emoji">🔭</span>تعرّف</li>
+      <li><span class="emoji">🖍️</span>عُدّ</li>
+      <li><span class="emoji">🎳</span>دحرج</li>
+      <li><span class="emoji">🚀</span>حمّل</li>
+    </ol>
+    <button class="btn block m-go" id="go" type="button">ابدأ المهمة <span class="emoji" aria-hidden="true">🚀</span></button>
+  </section>
+
+  <!-- the mission map + Raed -->
+  <nav class="m-map" id="map" aria-label="محطات المهمة" hidden>
+    <button type="button" data-st="1"><span class="dot emoji">🔭</span><span class="lbl">تعرّف</span></button>
+    <button type="button" data-st="2"><span class="dot emoji">🖍️</span><span class="lbl">عُدّ</span></button>
+    <button type="button" data-st="3"><span class="dot emoji">🎳</span><span class="lbl">دحرج</span></button>
+    <button type="button" data-st="4"><span class="dot emoji">🚀</span><span class="lbl">حمّل</span></button>
+  </nav>
+  <div class="hello m-coach" id="coach" hidden aria-live="polite">
+    <span class="who emoji" aria-hidden="true">🧑‍🚀</span>
+    <p class="bubble" id="coach-text"></p>
+    <button class="icon-btn m-replay" id="replay" type="button" aria-label="اسمع مرة أخرى">🔊</button>
+  </div>
+
+  <!-- 1 explore -->
+  <section class="card m-st" id="st1" hidden>
+    <h2 class="m-h">المحطة ١: تعرّف على المجسّمات</h2>
+    <canvas class="s3d m-big" id="ex-3d" role="img" aria-label="المجسّم"></canvas>
+    <p class="m-name" id="ex-name"></p>
+    <div class="m-nav">
+      <button class="m-round" id="ex-prev" type="button" aria-label="السابق">→</button>
+      <div class="m-dots" id="ex-dots"></div>
+      <button class="m-round" id="ex-next" type="button" aria-label="التالي">←</button>
+    </div>
+    <button class="btn block m-done" id="ex-done" type="button" hidden>المحطة التالية <span class="arrow" aria-hidden="true">←</span></button>
+  </section>
+
+  <!-- 2 count faces -->
+  <section class="card m-st" id="st2" hidden>
+    <h2 class="m-h">المحطة ٢: عُدّ الأوجه المستوية</h2>
+    <p class="m-round-lbl" id="ct-round"></p>
+    <canvas class="s3d m-big" id="ct-3d" role="img" aria-label="المجسّم"></canvas>
+    <div class="m-rot" aria-label="أدِر المجسّم">
+      <button class="m-round small" type="button" data-rot="0,1" aria-label="أدِر لأعلى">⬆</button>
+      <button class="m-round small" type="button" data-rot="1,0" aria-label="أدِر يميناً">↻</button>
+      <button class="m-round small" type="button" data-rot="-1,0" aria-label="أدِر يساراً">↺</button>
+      <button class="m-round small" type="button" data-rot="0,-1" aria-label="أدِر لأسفل">⬇</button>
+    </div>
+    <div class="m-count"><span class="m-num" id="ct-num">٠</span><div class="m-face-dots" id="ct-dots"></div></div>
+    <button class="btn block m-done" id="ct-next" type="button" hidden>التالي <span class="arrow" aria-hidden="true">←</span></button>
+  </section>
+
+  <!-- 3 rolls? -->
+  <section class="card m-st" id="st3" hidden>
+    <h2 class="m-h">المحطة ٣: هل يتدحرج؟</h2>
+    <p class="m-round-lbl" id="rl-round"></p>
+    <canvas class="s3d m-big m-ramp" id="rl-3d" role="img" aria-label="المجسّم"></canvas>
+    <p class="m-name" id="rl-name"></p>
+    <div class="m-choices">
+      <button class="m-choice yes" id="rl-yes" type="button"><span class="emoji">🎳</span>يتدحرج</button>
+      <button class="m-choice no" id="rl-no" type="button"><span class="emoji">✋</span>لا يتدحرج</button>
+    </div>
+    <button class="btn block m-done" id="rl-next" type="button" hidden>التالي <span class="arrow" aria-hidden="true">←</span></button>
+  </section>
+
+  <!-- 4 cargo -->
+  <section class="card m-st" id="st4" hidden>
+    <h2 class="m-h">المحطة ٤: حمّل المركبة</h2>
+    <div class="m-progress" id="cg-prog" aria-hidden="true"></div>
+    <div class="m-tray"><button class="m-card" id="cg-card" type="button"><span class="emoji" id="cg-emoji"></span><span id="cg-label"></span></button></div>
+    <div class="m-bins" id="cg-bins" role="group" aria-label="صناديق المجسّمات"></div>
+  </section>
+
+  <!-- finish -->
+  <section class="card m-st m-finish" id="fin" hidden>
+    <div class="m-launch" id="launch" aria-hidden="true"><span class="emoji">🚀</span></div>
+    <h2 class="h1">انطلقت المركبة!</h2>
+    <div class="stars" id="fin-stars" aria-label="النجوم"><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span></div>
+    <p class="lead" id="fin-text"></p>
+    <button class="btn block" id="again" type="button">العب مرة أخرى <span class="emoji" aria-hidden="true">🔁</span></button>
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="lab-data.js"></script>
+<script src="common.js"></script>
+<script src="solid3d.js"></script>
+<script src="lab3d.js"></script>
+</body>
+</html>
