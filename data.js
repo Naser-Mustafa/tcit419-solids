@@ -60,7 +60,16 @@ window.SITE = {
      "الأسطوانة لها وجهان مستويان. جرّب مرة أخرى."
     ],
     "unit": "U1",
-    "level": "سهل"
+    "level": "سهل",
+    "audio": {
+     "stem": "audio/pretest_q01.mp3",
+     "fb": [
+      "audio/pretest_q01_f0.mp3",
+      "audio/pretest_q01_f1.mp3",
+      "audio/pretest_q01_f2.mp3",
+      "audio/pretest_q01_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "ما اسم هذا الشكل المستوي؟ 🔺",
@@ -78,7 +87,16 @@ window.SITE = {
      "للمستطيل أربعة أضلاع. عدّ الأضلاع هنا."
     ],
     "unit": "U3",
-    "level": "سهل"
+    "level": "سهل",
+    "audio": {
+     "stem": "audio/pretest_q02.mp3",
+     "fb": [
+      "audio/pretest_q02_f0.mp3",
+      "audio/pretest_q02_f1.mp3",
+      "audio/pretest_q02_f2.mp3",
+      "audio/pretest_q02_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "ما اسم شكل النرد؟ 🎲",
@@ -96,7 +114,16 @@ window.SITE = {
      "صحيح! النرد على شكل مكعب."
     ],
     "unit": "U1",
-    "level": "سهل"
+    "level": "سهل",
+    "audio": {
+     "stem": "audio/pretest_q03.mp3",
+     "fb": [
+      "audio/pretest_q03_f0.mp3",
+      "audio/pretest_q03_f1.mp3",
+      "audio/pretest_q03_f2.mp3",
+      "audio/pretest_q03_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "ما اسم هذا الشكل؟ 🥫",
@@ -114,7 +141,16 @@ window.SITE = {
      "المخروط له رأس. العلبة بلا رأس."
     ],
     "unit": "U2",
-    "level": "سهل"
+    "level": "سهل",
+    "audio": {
+     "stem": "audio/pretest_q04.mp3",
+     "fb": [
+      "audio/pretest_q04_f0.mp3",
+      "audio/pretest_q04_f1.mp3",
+      "audio/pretest_q04_f2.mp3",
+      "audio/pretest_q04_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "ما اسم هذا الشكل المستوي؟ 🔵",
@@ -132,7 +168,16 @@ window.SITE = {
      "المستطيل له أضلاع. هذا الشكل مستدير."
     ],
     "unit": "U3",
-    "level": "سهل"
+    "level": "سهل",
+    "audio": {
+     "stem": "audio/pretest_q05.mp3",
+     "fb": [
+      "audio/pretest_q05_f0.mp3",
+      "audio/pretest_q05_f1.mp3",
+      "audio/pretest_q05_f2.mp3",
+      "audio/pretest_q05_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "ما اسم شكل قرطاس المثلجات؟ 🍦",
@@ -150,7 +195,16 @@ window.SITE = {
      "الكرة بلا رأس. انظر إلى طرف القرطاس."
     ],
     "unit": "U2",
-    "level": "سهل"
+    "level": "سهل",
+    "audio": {
+     "stem": "audio/pretest_q06.mp3",
+     "fb": [
+      "audio/pretest_q06_f0.mp3",
+      "audio/pretest_q06_f1.mp3",
+      "audio/pretest_q06_f2.mp3",
+      "audio/pretest_q06_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "أيّ هذه يتدحرج بسهولة؟",
@@ -168,7 +222,16 @@ window.SITE = {
      "صحيح! الكرة منحنية فتتدحرج."
     ],
     "unit": "U4",
-    "level": "سهل"
+    "level": "سهل",
+    "audio": {
+     "stem": "audio/pretest_q07.mp3",
+     "fb": [
+      "audio/pretest_q07_f0.mp3",
+      "audio/pretest_q07_f1.mp3",
+      "audio/pretest_q07_f2.mp3",
+      "audio/pretest_q07_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "لماذا تتدحرج الكرة؟",
@@ -186,7 +249,16 @@ window.SITE = {
      "اللون لا يغيّر الحركة. فكّر في السطح."
     ],
     "unit": "U4",
-    "level": "متوسط"
+    "level": "متوسط",
+    "audio": {
+     "stem": "audio/pretest_q08.mp3",
+     "fb": [
+      "audio/pretest_q08_f0.mp3",
+      "audio/pretest_q08_f1.mp3",
+      "audio/pretest_q08_f2.mp3",
+      "audio/pretest_q08_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "كم رأساً للمخروط؟ 🍦",
@@ -204,7 +276,16 @@ window.SITE = {
      "هذا عدد كبير. للمخروط طرف مدبّب واحد."
     ],
     "unit": "U5",
-    "level": "متوسط"
+    "level": "متوسط",
+    "audio": {
+     "stem": "audio/pretest_q09.mp3",
+     "fb": [
+      "audio/pretest_q09_f0.mp3",
+      "audio/pretest_q09_f1.mp3",
+      "audio/pretest_q09_f2.mp3",
+      "audio/pretest_q09_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "أيّ شكل كل أوجهه مستوية؟",
@@ -222,7 +303,16 @@ window.SITE = {
      "للمخروط جزء منحنٍ. ابحث عن شكل آخر."
     ],
     "unit": "U5",
-    "level": "متوسط"
+    "level": "متوسط",
+    "audio": {
+     "stem": "audio/pretest_q10.mp3",
+     "fb": [
+      "audio/pretest_q10_f0.mp3",
+      "audio/pretest_q10_f1.mp3",
+      "audio/pretest_q10_f2.mp3",
+      "audio/pretest_q10_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "النرد 🎲 على شكل…",
@@ -240,7 +330,16 @@ window.SITE = {
      "المثلث شكل مستوٍ. انظر إلى أوجه النرد."
     ],
     "unit": "U6",
-    "level": "متوسط"
+    "level": "متوسط",
+    "audio": {
+     "stem": "audio/pretest_q11.mp3",
+     "fb": [
+      "audio/pretest_q11_f0.mp3",
+      "audio/pretest_q11_f1.mp3",
+      "audio/pretest_q11_f2.mp3",
+      "audio/pretest_q11_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "الطبل 🥁 يشبه أيّ شكل؟",
@@ -258,7 +357,16 @@ window.SITE = {
      "المخروط له رأس. الطبل بلا رأس."
     ],
     "unit": "U7",
-    "level": "متوسط"
+    "level": "متوسط",
+    "audio": {
+     "stem": "audio/pretest_q12.mp3",
+     "fb": [
+      "audio/pretest_q12_f0.mp3",
+      "audio/pretest_q12_f1.mp3",
+      "audio/pretest_q12_f2.mp3",
+      "audio/pretest_q12_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "البرتقالة 🍊 على شكل…",
@@ -276,7 +384,16 @@ window.SITE = {
      "صحيح! البرتقالة تشبه الكرة."
     ],
     "unit": "U6",
-    "level": "متوسط"
+    "level": "متوسط",
+    "audio": {
+     "stem": "audio/pretest_q13.mp3",
+     "fb": [
+      "audio/pretest_q13_f0.mp3",
+      "audio/pretest_q13_f1.mp3",
+      "audio/pretest_q13_f2.mp3",
+      "audio/pretest_q13_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "صندوق الكرتون 📦 يشبه أيّ شكل؟",
@@ -294,7 +411,16 @@ window.SITE = {
      "صحيح! الصندوق يشبه متوازي المستطيلات."
     ],
     "unit": "U7",
-    "level": "متوسط"
+    "level": "متوسط",
+    "audio": {
+     "stem": "audio/pretest_q14.mp3",
+     "fb": [
+      "audio/pretest_q14_f0.mp3",
+      "audio/pretest_q14_f1.mp3",
+      "audio/pretest_q14_f2.mp3",
+      "audio/pretest_q14_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "أيّها كل أوجهه مربعات متساوية؟",
@@ -312,7 +438,16 @@ window.SITE = {
      "أوجه الطوبة مستطيلات. قارن الأطوال."
     ],
     "unit": "U8",
-    "level": "صعب"
+    "level": "صعب",
+    "audio": {
+     "stem": "audio/pretest_q15.mp3",
+     "fb": [
+      "audio/pretest_q15_f0.mp3",
+      "audio/pretest_q15_f1.mp3",
+      "audio/pretest_q15_f2.mp3",
+      "audio/pretest_q15_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "الأسطوانة والمخروط: أيّهما له رأس؟",
@@ -330,7 +465,16 @@ window.SITE = {
      "انظر إلى طرف المخروط المدبّب."
     ],
     "unit": "U9",
-    "level": "صعب"
+    "level": "صعب",
+    "audio": {
+     "stem": "audio/pretest_q16.mp3",
+     "fb": [
+      "audio/pretest_q16_f0.mp3",
+      "audio/pretest_q16_f1.mp3",
+      "audio/pretest_q16_f2.mp3",
+      "audio/pretest_q16_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "أيّ مجموعة كلها تتدحرج؟",
@@ -348,7 +492,16 @@ window.SITE = {
      "صحيح! لكل منها سطح منحنٍ."
     ],
     "unit": "U10",
-    "level": "صعب"
+    "level": "صعب",
+    "audio": {
+     "stem": "audio/pretest_q17.mp3",
+     "fb": [
+      "audio/pretest_q17_f0.mp3",
+      "audio/pretest_q17_f1.mp3",
+      "audio/pretest_q17_f2.mp3",
+      "audio/pretest_q17_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "ما الفرق بين المكعب ومتوازي المستطيلات؟",
@@ -366,7 +519,16 @@ window.SITE = {
      "قارن أوجههما. هل كلها مربعات؟"
     ],
     "unit": "U8",
-    "level": "صعب"
+    "level": "صعب",
+    "audio": {
+     "stem": "audio/pretest_q18.mp3",
+     "fb": [
+      "audio/pretest_q18_f0.mp3",
+      "audio/pretest_q18_f1.mp3",
+      "audio/pretest_q18_f2.mp3",
+      "audio/pretest_q18_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "العلبة 🥫 والقرطاس 🍦: ما الفرق بينهما؟",
@@ -384,7 +546,16 @@ window.SITE = {
      "الكرة منحنية كلها. قارن الشكلين."
     ],
     "unit": "U9",
-    "level": "صعب"
+    "level": "صعب",
+    "audio": {
+     "stem": "audio/pretest_q19.mp3",
+     "fb": [
+      "audio/pretest_q19_f0.mp3",
+      "audio/pretest_q19_f1.mp3",
+      "audio/pretest_q19_f2.mp3",
+      "audio/pretest_q19_f3.mp3"
+     ]
+    }
    },
    {
     "stem": "أيّ شكل يتدحرج ويقف ثابتاً أيضاً؟",
@@ -402,7 +573,16 @@ window.SITE = {
      "المتوازي يقف لكنه لا يتدحرج."
     ],
     "unit": "U10",
-    "level": "صعب"
+    "level": "صعب",
+    "audio": {
+     "stem": "audio/pretest_q20.mp3",
+     "fb": [
+      "audio/pretest_q20_f0.mp3",
+      "audio/pretest_q20_f1.mp3",
+      "audio/pretest_q20_f2.mp3",
+      "audio/pretest_q20_f3.mp3"
+     ]
+    }
    }
   ]
  },
@@ -602,6 +782,13 @@ window.SITE = {
       ],
       "title": "مكعب أم مربع؟",
       "emoji": "🎲",
+      "audio": {
+       "stem": "audio/path2_s01.mp3",
+       "fb": [
+        "audio/path2_s01_f0.mp3",
+        "audio/path2_s01_f1.mp3"
+       ]
+      },
       "question": "النرد شكل…",
       "shuffle": false
      },
@@ -617,6 +804,13 @@ window.SITE = {
       ],
       "title": "يشبه ماذا؟",
       "emoji": "🥁",
+      "audio": {
+       "stem": "audio/path2_s02.mp3",
+       "fb": [
+        "audio/path2_s02_f0.mp3",
+        "audio/path2_s02_f1.mp3"
+       ]
+      },
       "question": "الطبل يشبه…",
       "shuffle": false
      },
@@ -632,6 +826,13 @@ window.SITE = {
       ],
       "title": "مكعب أم متوازي؟",
       "emoji": "📦",
+      "audio": {
+       "stem": "audio/path2_s03.mp3",
+       "fb": [
+        "audio/path2_s03_f0.mp3",
+        "audio/path2_s03_f1.mp3"
+       ]
+      },
       "question": "صندوق الأحذية شكل…",
       "shuffle": false
      },
@@ -647,6 +848,13 @@ window.SITE = {
       ],
       "title": "أين الرأس؟",
       "emoji": "🍦",
+      "audio": {
+       "stem": "audio/path2_s04.mp3",
+       "fb": [
+        "audio/path2_s04_f0.mp3",
+        "audio/path2_s04_f1.mp3"
+       ]
+      },
       "question": "أيّهما له رأس؟",
       "shuffle": false
      },
@@ -662,6 +870,13 @@ window.SITE = {
       ],
       "title": "يتدحرج؟",
       "emoji": "📦",
+      "audio": {
+       "stem": "audio/path2_s05.mp3",
+       "fb": [
+        "audio/path2_s05_f0.mp3",
+        "audio/path2_s05_f1.mp3"
+       ]
+      },
       "question": "الصندوق في أيّ سلة؟",
       "shuffle": false
      }
@@ -707,7 +922,16 @@ window.SITE = {
       "صحيح! مكعب الثلج على شكل مكعب.",
       "المخروط له رأس واحد. عدّ الرؤوس.",
       "الأسطوانة مستديرة. انظر إلى الأوجه."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/path1_q01.mp3",
+      "fb": [
+       "audio/path1_q01_f0.mp3",
+       "audio/path1_q01_f1.mp3",
+       "audio/path1_q01_f2.mp3",
+       "audio/path1_q01_f3.mp3"
+      ]
+     }
     },
     {
      "stem": "ما اسم هذا الشكل؟ 🕯️",
@@ -723,7 +947,16 @@ window.SITE = {
       "المكعب أوجهه مربعات. الشمعة مستديرة.",
       "الكرة منحنية كلها. للشمعة وجهان.",
       "المخروط له رأس. الشمعة بلا رأس."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/path1_q02.mp3",
+      "fb": [
+       "audio/path1_q02_f0.mp3",
+       "audio/path1_q02_f1.mp3",
+       "audio/path1_q02_f2.mp3",
+       "audio/path1_q02_f3.mp3"
+      ]
+     }
     },
     {
      "stem": "أيّها يتدحرج؟",
@@ -739,7 +972,16 @@ window.SITE = {
       "النرد أوجهه مستوية.",
       "صحيح! البرتقالة منحنية فتتدحرج.",
       "الكتاب مستوٍ. ابحث عن شكل منحنٍ."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/path1_q03.mp3",
+      "fb": [
+       "audio/path1_q03_f0.mp3",
+       "audio/path1_q03_f1.mp3",
+       "audio/path1_q03_f2.mp3",
+       "audio/path1_q03_f3.mp3"
+      ]
+     }
     },
     {
      "stem": "ما اسم هذا الشكل المستوي؟ 🟦",
@@ -755,7 +997,16 @@ window.SITE = {
       "المثلث له ثلاثة أضلاع. عدّها.",
       "أضلاع المستطيل غير متساوية. قارنها.",
       "صحيح! أضلاع المربع متساوية."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/path1_q04.mp3",
+      "fb": [
+       "audio/path1_q04_f0.mp3",
+       "audio/path1_q04_f1.mp3",
+       "audio/path1_q04_f2.mp3",
+       "audio/path1_q04_f3.mp3"
+      ]
+     }
     },
     {
      "stem": "كم رأساً لقرطاس المثلجات؟ 🍦",
@@ -771,7 +1022,16 @@ window.SITE = {
       "عدّ الأطراف المدبّبة مرة أخرى.",
       "صحيح! للمخروط رأس واحد.",
       "للقرطاس طرف مدبّب واحد فقط."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/path1_q05.mp3",
+      "fb": [
+       "audio/path1_q05_f0.mp3",
+       "audio/path1_q05_f1.mp3",
+       "audio/path1_q05_f2.mp3",
+       "audio/path1_q05_f3.mp3"
+      ]
+     }
     }
    ]
   },
@@ -797,7 +1057,16 @@ window.SITE = {
       "صحيح! أوجهها مربعات متساوية.",
       "المستطيل شكل مستوٍ. العلبة لها سُمك.",
       "الكرة منحنية. العلبة لها أوجه."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/path2_q01.mp3",
+      "fb": [
+       "audio/path2_q01_f0.mp3",
+       "audio/path2_q01_f1.mp3",
+       "audio/path2_q01_f2.mp3",
+       "audio/path2_q01_f3.mp3"
+      ]
+     }
     },
     {
      "stem": "الطوبة 🧱 تشبه أيّ شكل؟",
@@ -813,7 +1082,16 @@ window.SITE = {
       "أوجه الطوبة ليست مربعات متساوية.",
       "الأسطوانة مستديرة. الطوبة لها زوايا.",
       "الكرة منحنية. الطوبة لها أوجه."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/path2_q02.mp3",
+      "fb": [
+       "audio/path2_q02_f0.mp3",
+       "audio/path2_q02_f1.mp3",
+       "audio/path2_q02_f2.mp3",
+       "audio/path2_q02_f3.mp3"
+      ]
+     }
     },
     {
      "stem": "أيّها له وجهان دائريان مستويان؟",
@@ -829,7 +1107,16 @@ window.SITE = {
       "الكرة بلا أوجه مستوية.",
       "صحيح! للأسطوانة وجهان دائريان.",
       "أوجه المكعب مربعات."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/path2_q03.mp3",
+      "fb": [
+       "audio/path2_q03_f0.mp3",
+       "audio/path2_q03_f1.mp3",
+       "audio/path2_q03_f2.mp3",
+       "audio/path2_q03_f3.mp3"
+      ]
+     }
     },
     {
      "stem": "أيّ مجموعة كلها تقف ثابتة؟",
@@ -845,7 +1132,16 @@ window.SITE = {
       "صحيح! أوجههما مستوية.",
       "البرتقالة تتدحرج. افحص كل شيء.",
       "الكرة تتدحرج. افحص كل شيء."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/path2_q04.mp3",
+      "fb": [
+       "audio/path2_q04_f0.mp3",
+       "audio/path2_q04_f1.mp3",
+       "audio/path2_q04_f2.mp3",
+       "audio/path2_q04_f3.mp3"
+      ]
+     }
     },
     {
      "stem": "الكرة الأرضية في الصف 🌐 تشبه…",
@@ -861,7 +1157,16 @@ window.SITE = {
       "المخروط له رأس. الكرة الأرضية بلا رأس.",
       "الأسطوانة لها وجهان مستويان.",
       "صحيح! تشبه الكرة."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/path2_q05.mp3",
+      "fb": [
+       "audio/path2_q05_f0.mp3",
+       "audio/path2_q05_f1.mp3",
+       "audio/path2_q05_f2.mp3",
+       "audio/path2_q05_f3.mp3"
+      ]
+     }
     }
    ]
   },
@@ -887,7 +1192,16 @@ window.SITE = {
       "صحيح! للمكعب 6 أوجه.",
       "هذا عدد الرؤوس. عدّ الأوجه.",
       "عدد كبير. عدّ الأوجه المربعة فقط."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/path3_q01.mp3",
+      "fb": [
+       "audio/path3_q01_f0.mp3",
+       "audio/path3_q01_f1.mp3",
+       "audio/path3_q01_f2.mp3",
+       "audio/path3_q01_f3.mp3"
+      ]
+     }
     },
     {
      "stem": "كم رأساً للمكعب؟",
@@ -903,7 +1217,16 @@ window.SITE = {
       "هذا عدد الأوجه. عدّ الرؤوس.",
       "صحيح! للمكعب 8 رؤوس.",
       "عدد كبير. عدّ الأطراف المدبّبة فقط."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/path3_q02.mp3",
+      "fb": [
+       "audio/path3_q02_f0.mp3",
+       "audio/path3_q02_f1.mp3",
+       "audio/path3_q02_f2.mp3",
+       "audio/path3_q02_f3.mp3"
+      ]
+     }
     },
     {
      "stem": "ما شكل قاعدة الهرم في الدرس؟",
@@ -919,7 +1242,16 @@ window.SITE = {
       "صحيح! قاعدته مربعة.",
       "الدائرة قاعدة المخروط.",
       "أضلاع القاعدة متساوية. فكّر مرة أخرى."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/path3_q03.mp3",
+      "fb": [
+       "audio/path3_q03_f0.mp3",
+       "audio/path3_q03_f1.mp3",
+       "audio/path3_q03_f2.mp3",
+       "audio/path3_q03_f3.mp3"
+      ]
+     }
     },
     {
      "stem": "كم وجهاً مثلثاً للهرم ذي القاعدة المربعة؟",
@@ -935,7 +1267,16 @@ window.SITE = {
       "للقاعدة أربعة أضلاع. عدّ مرة أخرى.",
       "القاعدة مربع وليست مثلثاً.",
       "عدد كبير. عدّ الأوجه المثلثة فقط."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/path3_q04.mp3",
+      "fb": [
+       "audio/path3_q04_f0.mp3",
+       "audio/path3_q04_f1.mp3",
+       "audio/path3_q04_f2.mp3",
+       "audio/path3_q04_f3.mp3"
+      ]
+     }
     },
     {
      "stem": "إذا فردنا علبة على شكل مكعب نرى…",
@@ -951,7 +1292,16 @@ window.SITE = {
       "أوجه المكعب ليست مثلثات.",
       "الكرة لا تُفرد. فكّر في الأوجه.",
       "صحيح! ستة أوجه مربعة."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/path3_q05.mp3",
+      "fb": [
+       "audio/path3_q05_f0.mp3",
+       "audio/path3_q05_f1.mp3",
+       "audio/path3_q05_f2.mp3",
+       "audio/path3_q05_f3.mp3"
+      ]
+     }
     }
    ]
   },
@@ -977,7 +1327,16 @@ window.SITE = {
       "المكعب أوجهه مستوية. كرة السلة تتدحرج.",
       "الأسطوانة لها وجهان مستويان.",
       "المخروط له رأس. كرة السلة بلا رأس."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/goal_q01.mp3",
+      "fb": [
+       "audio/goal_q01_f0.mp3",
+       "audio/goal_q01_f1.mp3",
+       "audio/goal_q01_f2.mp3",
+       "audio/goal_q01_f3.mp3"
+      ]
+     }
     },
     {
      "stem": "مكعب الثلج 🧊 يُصنَّف مع…",
@@ -993,7 +1352,16 @@ window.SITE = {
       "الهرم له رأس واحد. عدّ الرؤوس.",
       "صحيح! أوجهه مربعات متساوية.",
       "الكرة تتدحرج. مكعب الثلج له أوجه."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/goal_q02.mp3",
+      "fb": [
+       "audio/goal_q02_f0.mp3",
+       "audio/goal_q02_f1.mp3",
+       "audio/goal_q02_f2.mp3",
+       "audio/goal_q02_f3.mp3"
+      ]
+     }
     },
     {
      "stem": "خيمة ⛺ بقاعدة مربعة ورأس واحد",
@@ -1009,7 +1377,16 @@ window.SITE = {
       "صحيح! قاعدة مربعة وأوجه مثلثة.",
       "المكعب بلا رأس مدبّب.",
       "الأسطوانة بلا رأس."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/goal_q03.mp3",
+      "fb": [
+       "audio/goal_q03_f0.mp3",
+       "audio/goal_q03_f1.mp3",
+       "audio/goal_q03_f2.mp3",
+       "audio/goal_q03_f3.mp3"
+      ]
+     }
     },
     {
      "stem": "علبة العصير 🥫 تُصنَّف مع…",
@@ -1025,7 +1402,16 @@ window.SITE = {
       "للعلبة وجهان مستويان.",
       "العلبة مستديرة بلا زوايا.",
       "صحيح! وجهان دائريان وسطح منحنٍ."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/goal_q04.mp3",
+      "fb": [
+       "audio/goal_q04_f0.mp3",
+       "audio/goal_q04_f1.mp3",
+       "audio/goal_q04_f2.mp3",
+       "audio/goal_q04_f3.mp3"
+      ]
+     }
     },
     {
      "stem": "قبعة الحفلة 🥳 تُصنَّف مع…",
@@ -1041,7 +1427,16 @@ window.SITE = {
       "قاعدة الهرم مربعة. القبعة مستديرة.",
       "الأسطوانة بلا رأس.",
       "الكرة بلا رأس. انظر إلى طرف القبعة."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/goal_q05.mp3",
+      "fb": [
+       "audio/goal_q05_f0.mp3",
+       "audio/goal_q05_f1.mp3",
+       "audio/goal_q05_f2.mp3",
+       "audio/goal_q05_f3.mp3"
+      ]
+     }
     },
     {
      "stem": "صندوق الأحذية 📦 يُصنَّف مع…",
@@ -1057,7 +1452,16 @@ window.SITE = {
       "الهرم له رأس واحد.",
       "صحيح! أوجهه مستطيلات.",
       "الأسطوانة مستديرة. الصندوق له زوايا."
-     ]
+     ],
+     "audio": {
+      "stem": "audio/goal_q06.mp3",
+      "fb": [
+       "audio/goal_q06_f0.mp3",
+       "audio/goal_q06_f1.mp3",
+       "audio/goal_q06_f2.mp3",
+       "audio/goal_q06_f3.mp3"
+      ]
+     }
     }
    ]
   }

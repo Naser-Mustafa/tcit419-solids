@@ -17,10 +17,13 @@
 
   /* ---------- Raed speaks ---------- */
   var lastLine = "";
-  function say(t) {
-    lastLine = t; lastClip = null; $("coach-text").textContent = t;
+  var LINES = LAB.lines || {}, VOICE = LAB.voice || {};
+  /* t: fallback text; id: a line in LAB.lines (with a recorded clip in LAB.voice when the project has one) */
+  function say(t, id) {
+    if (id && LINES[id]) t = LINES[id];
+    lastLine = t; lastClip = (id && VOICE[id]) || null; $("coach-text").textContent = t;
     var b = $("coach"); b.classList.remove("talk"); void b.offsetWidth; b.classList.add("talk");
-    if (U.say && !(U.isMuted && U.isMuted())) U.say(null, t, true);
+    if (U.say && !(U.isMuted && U.isMuted())) U.say(lastClip, t, true);
   }
   var lastClip = null, CLIPS = LAB.clips || {};
   function sayClip(s, extra) {   // a recorded line for a solid, if the project has one
@@ -74,7 +77,7 @@
     var left = S3.SOLIDS.length - Object.keys(seen).length;
     if (left === 0) {
       $("ex-done").hidden = false;
-      if (!stars[1]) { say("رائع! تعرّفت على المجسّمات الستة. " + thisIs(s) + "."); earn(1); return; }
+      if (!stars[1]) { say("رائع! تعرّفت على المجسّمات الستة.", "s1_done"); earn(1); return; }
     }
     sayClip(s, left ? " اسحب" + it_(s) + " بإصبعك، ثم اضغط السهم." : "");
   }
@@ -99,7 +102,7 @@
     ct.setShape(s); ct.resetFaces(); ct.view(0.6, -0.42);
     $("ct-round").textContent = N[s] + " (" + ar(i + 1) + " من " + ar(CT.length) + ")";
     $("ct-next").hidden = true; ctDots(0, F[s].flat);
-    say("اضغط على كل وجه مستوٍ في " + AL[s] + " ليصير أصفر. الأسهم تُدير المجسّم.");
+    say("اضغط على كل وجه مستوٍ في " + AL[s] + " ليصير أصفر. الأسهم تُدير المجسّم.", "ct_" + s);
   }
   function ctFace(n) {
     var s = CT[ctK], total = F[s].flat;
@@ -108,7 +111,7 @@
       ctDone = true; right(); $("ct-next").hidden = false;
       var cnt = total === 1 ? "وجه مستوٍ واحد" : total === 2 ? "وجهان مستويان" : ar(total) + " أوجه مستوية";
       var extra = s === "cylinder" ? " كلاهما دائرة، والباقي سطح منحنٍ." : s === "cone" ? " وهو دائرة، والباقي سطح منحنٍ." : "";
-      say("أحسنت! في " + AL[s] + " " + cnt + "." + extra);
+      say("أحسنت! في " + AL[s] + " " + cnt + "." + extra, "ctok_" + s);
       if (ctK === CT.length - 1) earn(2);
     } else if (!ctDone) { right(); }
   }
@@ -125,7 +128,7 @@
     var nm = $("rl-name"); nm.textContent = N[s]; nm.style.color = C[s];
     $("rl-next").hidden = true;
     ["rl-yes", "rl-no"].forEach(function (id) { var b = $(id); b.disabled = false; b.classList.remove("right", "wrong"); });
-    say(thisIs(s) + ". هل " + (fem(s) ? "تتدحرج إذا دفعناها" : "يتدحرج إذا دفعناه") + "؟ اختر.");
+    say(thisIs(s) + ". هل " + (fem(s) ? "تتدحرج إذا دفعناها" : "يتدحرج إذا دفعناه") + "؟ اختر.", "rlq_" + s);
   }
   function rlAnswer(yes) {
     if (rlAnswered) return; rlAnswered = true;
@@ -136,7 +139,7 @@
     rl.set("roll", true); rl.roll();
     if (ok) { right(); rlFirst++; } else wrong();
     var why = truth ? "لأن ل" + it_(s) + " سطحاً منحنياً." : "لأن أوجهه كلها مستوية.";
-    say((ok ? "صحيح! " : "انظر جيداً! ") + AL[s] + " " + F[s].rolls + "، " + why);
+    say((ok ? "صحيح! " : "انظر جيداً! ") + AL[s] + " " + F[s].rolls + "، " + why, (ok ? "rlok_" : "rlno_") + s);
     $("rl-next").hidden = false;
     if (rlK === RL.length - 1) earn(3);
   }
@@ -155,7 +158,7 @@
   S3.SOLIDS.forEach(function (s) {
     var b = el("button", "m-bin"); b.type = "button"; b.style.setProperty("--c", C[s]); b.setAttribute("data-s", s);
     var c = el("canvas", "s3d"); b.appendChild(c); b.appendChild(el("span", "m-bin-name", N[s])); b._got = el("span", "m-got"); b.appendChild(b._got);
-    b.addEventListener("click", function () { if (picked) drop(s); else say("اسحب البطاقة إلى الصندوق، أو اضغط البطاقة ثم الصندوق."); });
+    b.addEventListener("click", function () { if (picked) drop(s); else say("اسحب البطاقة إلى الصندوق، أو اضغط البطاقة ثم الصندوق.", "cg_help"); });
     $("cg-bins").appendChild(b); bins[s] = b;
     requestAnimationFrame(function () { S3.mount(c, { shape: s, interactive: false }); });
   });
@@ -169,18 +172,18 @@
     if (cgK >= items.length) { card.hidden = true; return finish(); }
     var it = items[cgK]; card.hidden = false; card.classList.remove("picked");
     $("cg-emoji").textContent = it.emoji; $("cg-label").textContent = it.label; pop(card);
-    say("ما شكل «" + it.label + "»؟ اسحب البطاقة إلى المجسّم الذي يشبهها.");
+    say("ما شكل «" + it.label + "»؟ اسحب البطاقة إلى المجسّم الذي يشبهها.", "cgq_" + (LAB.items || []).indexOf(it));
   }
   function drop(s) {
     var it = items[cgK], bin = bins[s];
     if (it.shape === s) {
       if (!cgMiss) cgFirst++;
       bin._got.textContent += it.emoji; pop(bin); right();
-      say("أحسنت! شكل «" + it.label + "» مثل " + AL[s] + ".");
+      say("أحسنت! شكل «" + it.label + "» مثل " + AL[s] + ".", "cgok_" + (LAB.items || []).indexOf(it));
       cgK++; setTimeout(cgShow, 1100); picked = false; $("cg-card").hidden = true; cgProg();
     } else {
       cgMiss = true; shake(bin); wrong();
-      say("ليس هذا الصندوق. فكّر: " + (HINT[it.shape] || "قارن الأوجه."));
+      say("ليس هذا الصندوق. فكّر: " + (HINT[it.shape] || "قارن الأوجه."), "cgno_" + it.shape);
       picked = false; $("cg-card").classList.remove("picked");
     }
   }
@@ -212,7 +215,7 @@
       if (ghost) { ghost.remove(); ghost = null; card.classList.remove("lifted"); }
       over = null;
       if (b) { picked = true; drop(b.getAttribute("data-s")); }
-      else if (moved <= 10) { picked = true; card.classList.add("picked"); say("الآن اضغط على المجسّم الذي يشبه «" + items[cgK].label + "»."); }
+      else if (moved <= 10) { picked = true; card.classList.add("picked"); say("الآن اضغط على المجسّم الذي يشبه «" + items[cgK].label + "».", "cg_pick"); }
     }
     card.addEventListener("pointerup", end);
     card.addEventListener("pointercancel", function () { if (ghost) { ghost.remove(); ghost = null; card.classList.remove("lifted"); } });
@@ -227,7 +230,7 @@
     $("fin-text").textContent = "حمّلت " + ar(items.length) + " أشياء، وأصبت من أول مرة في " + ar(cgFirst) + ". جمعت " + ar(n) + " نجوم من ٤.";
     var l = $("launch"); l.classList.remove("go"); void l.offsetWidth; l.classList.add("go");
     if (U.confetti) U.confetti(2400);
-    if (U.say && !(U.isMuted && U.isMuted())) U.say(null, "انطلقت المركبة! أحسنت يا بطل.", true);
+    if (U.say && !(U.isMuted && U.isMuted())) U.say(VOICE.fin || null, LINES.fin || "انطلقت المركبة! أحسنت يا بطل.", true);
   }
   $("again").addEventListener("click", function () {
     stars = { 1: false, 2: false, 3: false, 4: false }; seen = {}; exK = 0; ctK = 0; ctDone = false; rlK = 0; rlAnswered = false;

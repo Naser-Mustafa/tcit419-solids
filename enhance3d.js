@@ -89,6 +89,22 @@
   /* ---------- 3. game: a spinning solid on every bin that names a shape ---------- */
   function game() {
     var board = $("board"); if (!board) return;
+    // Raed reads the game aloud: every sentence the game shows has a recorded clip (LAB.game: text → mp3)
+    var GV = (window.LAB && LAB.game) || {};
+    function speak(t) { t = (t || "").trim(); if (GV[t] && U.say && !(U.isMuted && U.isMuted())) U.say(GV[t], t, true); }
+    var go = $("go"), hello = $("i-hello");
+    if (go && hello) go.addEventListener("click", function () { speak(hello.textContent); setTimeout(function () { var p = $("l-prompt"); if (p) speak(p.textContent); }, 2600); });
+    var pr = $("l-prompt"), sy = $("l-say"), started = false;
+    if (pr) new MutationObserver(function () { if (started) speak(pr.textContent); started = true; }).observe(pr, { childList: true, characterData: true, subtree: true });
+    if (sy) new MutationObserver(function () { if (sy.textContent) speak(sy.textContent); }).observe(sy, { childList: true, characterData: true, subtree: true });
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) { m.addedNodes.forEach(function (n) {
+        if (n.nodeType === 1 && n.classList.contains("overlay")) setTimeout(function () {
+          if (n.style.visibility === "hidden") return;   // gamefx.js holds the final screen until the launch ends, then reads it
+          var ps = n.querySelectorAll(".dialog p"); for (var i = 0; i < ps.length; i++) if (GV[ps[i].textContent.trim()]) { speak(ps[i].textContent); break; }
+        }, 0)
+      }); });
+    }).observe(document.body, { childList: true });
     function deck() {
       board.querySelectorAll(".bin h3, .target-head").forEach(function (h) {
         if (h._s3) return; h._s3 = true;
