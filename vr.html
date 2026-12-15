@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حجرة حمولة المركبة (VR)</title>
+<meta name="description" content="مسار 1: ادخل حجرة حمولة المركبة بالواقع الافتراضي وساعد رائداً في تصنيف الأشياء">
+<meta name="theme-color" content="#1E1B3A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;700&amp;family=Tajawal:wght@400;700&amp;display=swap">
+<style>
+  html, body { margin: 0; height: 100%; background: #0B0820; font-family: "Tajawal", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; color: #fff; }
+  #intro { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 1rem;
+           background: radial-gradient(ellipse at 50% 30%, rgba(124,58,237,.55), rgba(11,8,32,.92) 70%); text-align: center; }
+  #intro .card { max-width: 30rem; background: rgba(255,255,255,.96); color: #1E1B3A; border-radius: 1.2rem; padding: 1.4rem 1.4rem 1.2rem;
+                 box-shadow: 0 1rem 3rem rgba(0,0,0,.5); }
+  #intro img { width: 6rem; height: 6rem; border-radius: 50%; border: .25rem solid #EC4899; object-fit: cover; }
+  #intro h1 { font-family: "IBM Plex Sans Arabic", sans-serif; font-size: 1.6rem; margin: .5rem 0 .3rem; }
+  #intro p { margin: .3rem 0; line-height: 1.7; font-size: 1.05rem; }
+  .btn { display: inline-block; margin-top: .8rem; padding: .8rem 1.6rem; border: 0; border-radius: 999px; font: 700 1.15rem "IBM Plex Sans Arabic", sans-serif;
+         color: #fff; background: linear-gradient(90deg, #7C3AED, #EC4899); cursor: pointer; text-decoration: none; }
+  .btn:focus-visible { outline: .2rem solid #1E1B3A; outline-offset: .2rem; }
+  #err { color: #B91C1C; font-weight: 700; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #top { position: fixed; top: .6rem; inset-inline-start: .6rem; z-index: 10; }
+  #top a { color: #fff; background: rgba(30,27,58,.7); padding: .35rem .8rem; border-radius: 999px; text-decoration: none; font-size: .95rem; }
+</style>
+</head>
+<body>
+<div id="intro">
+  <div class="card">
+    <img src="img/raed_vr.jpg" alt="رائد، رائد الفضاء الصغير">
+    <h1>حجرة حمولة المركبة</h1>
+    <p>أنا رائد! ساعدني في تحميل المركبة. ستمر بخمس مراحل: اختر الأشياء الصحيحة، وضع كل شيء في صندوقه.</p>
+    <p><b>الجوال أو الحاسوب:</b> حرّك الجهاز أو اسحب الشاشة لتلتفت، واضغط على البطاقة.<br><b>النظارة:</b> وجّه الشعاع واضغط الزر.</p>
+    <p id="err" role="alert" hidden></p>
+    <button class="btn" id="go" type="button" disabled>جارٍ التجهيز…</button>
+  </div>
+</div>
+<p class="sr" id="live" aria-live="polite"></p>
+<nav id="top"><a href="index.html">الرئيسية</a></nav>
+<div id="host"></div>
+<script src="data.js?v=4b493640"></script>
+<script src="vr-data.js?v=a601c661"></script>
+<script src="vr.js?v=6ec1c46d"></script>
+</body>
+</html>

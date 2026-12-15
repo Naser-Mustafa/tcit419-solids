@@ -9,7 +9,6 @@
     "https://cdn.jsdelivr.net/npm/aframe@1.6.0/dist/aframe-v1.6.0.min.js",
     "https://aframe.io/releases/1.6.0/aframe.min.js"
   ];
-  var ENV_URL = "https://cdn.jsdelivr.net/npm/aframe-environment-component@1.5.0/dist/aframe-environment-component.min.js";
   var RADIUS = 5, EYE = 1.6;
   var HEAD = '"' + ((ID.fonts && ID.fonts.heading) || "IBM Plex Sans Arabic") + '", "Segoe UI", Tahoma, sans-serif';
   var LET = ["أ", "ب", "ج", "د"];
@@ -34,8 +33,8 @@
   $("i-kicker").textContent = U.pathLabel(P) + " · " + P.name;
   $("i-title").textContent = A.title; $("f-title").textContent = A.title;
   $("f-kicker").textContent = U.pathLabel(P) + " · " + P.name;
-  $("i-lead").textContent = "أنت في وسط المكان، وحولك " + U.ar(total) + " محطات.";
-  ["التفت حولك: اسحب الشاشة أو حرّك الجوال.", "اضغط على المحطة المضيئة لتفتح سؤالها.", "أجب عن المحطات كلها لتكمل الجولة."]
+  $("i-lead").textContent = "سترحل بين ستة كواكب بقفزة ضوئية، وفي كل كوكب محطة تنتظرك.";
+  ["التفت حولك: اسحب الشاشة أو حرّك الجوال.", "اضغط على المحطة المضيئة لتفتح سؤالها.", "اضغط على البوابة الزرقاء للقفز إلى الكوكب التالي.", "أجب عن المحطات كلها ثم اذهب إلى مركز القيادة."]
     .forEach(function (t) { $("i-how").appendChild(U.el("li", "", t)); });
 
   function webglOK() {
@@ -67,7 +66,7 @@
   }
   function loadLibs() {
     var p = loadScript(AFRAME_URLS[0]).catch(function () { return loadScript(AFRAME_URLS[1]); });
-    return p.then(function () { return loadScript(ENV_URL).catch(function () { return null; }); })
+    return p.then(function () { return preload(0); })
       .then(function () { return document.fonts && document.fonts.load ? Promise.race([document.fonts.load("700 46px " + HEAD), new Promise(function (r) { setTimeout(r, 2500); })]) : null; });
   }
 
@@ -103,23 +102,217 @@
     return cv;
   }
 
-  /* ---------- the 3D scene ---------- */
-  var scene = null, cam = null, marks = [], dragMoved = 0;
-  function envAttr() {
-    if (A.environment) return A.environment;
-    // a bright daytime scene: real daylight sky, soft hills and trees tinted with the brand colours
-    return [
-      "preset: default", "seed: 7", "skyType: atmosphere", "sunPosition: 0.35 1 -0.55",
-      "horizonColor: " + col.mix(C.bg, "#ffffff", 0.3), "lighting: distant", "lightPosition: 0.35 1 -0.55",
-      "shadow: false", "fog: 0.12", "flatShading: true",
-      "ground: hills", "groundYScale: 2.5", "groundTexture: walkernoise",
-      "groundColor: " + col.mix(C.accent, "#000000", 0.18), "groundColor2: " + col.mix(C.accent, "#ffffff", 0.12),
-      "dressing: trees", "dressingAmount: 40", "dressingColor: " + col.mix(C.accent, "#000000", 0.3),
-      "dressingScale: 1.2", "dressingVariance: 1 2 1", "grid: none", "playArea: 6"
-    ].join("; ");
+  /* ---------- the 3D scene: six planets (panoramas), hotspots, a light jump between them ---------- */
+  var PLANETS = [
+    { name: "كوكب البلّور", emoji: "🔮", file: "pano1_crystal.jpg", hello: "وصلنا إلى كوكب البلّور! كل شيء هنا يلمع.", hz: 110 },
+    { name: "كوكب المحيط", emoji: "🌊", file: "pano2_ocean.jpg", hello: "هذا كوكب المحيط. اسمع الموج الهادئ.", hz: 98 },
+    { name: "كوكب الحمم", emoji: "🌋", file: "pano3_lava.jpg", hello: "كوكب الحمم دافئ جداً، ابقَ بعيداً عن النار.", hz: 82 },
+    { name: "كوكب الجليد", emoji: "🧊", file: "pano4_ice.jpg", hello: "برد! هذا كوكب الجليد.", hz: 123 },
+    { name: "كوكب الغابة", emoji: "🌴", file: "pano5_jungle.jpg", hello: "كوكب الغابة مليء بالأشجار العجيبة.", hz: 87 },
+    { name: "كوكب الصحراء", emoji: "🏜️", file: "pano6_desert.jpg", hello: "آخر كوكب: الصحراء. اذهب إلى مركز القيادة.", hz: 104 }
+  ];
+  var NP = PLANETS.length;
+  var STY = [0, -0.9, 0.8, -0.5, 0.6, 0.2];        // yaw (radians) of the station / command centre on each planet
+  var scene = null, cam = null, sky = null, world = null, marks = [], targets = [], dragMoved = 0, jumping = false;
+  var cache = {};
+  function stationOf(p) { return p < total ? p : -1; }
+  function planetUrl(p) { return "img/" + PLANETS[p].file; }
+  function preload(p) {
+    var u = planetUrl(p);
+    if (!cache[u]) cache[u] = new Promise(function (res) { var im = new Image(); im.onload = function () { res(u); }; im.onerror = function () { res(u); }; im.src = u; });
+    return cache[u];
   }
+  function injectStyle() {
+    var st = document.createElement("style");
+    st.textContent =
+      "body.tour{background:#050316}" +
+      ".warp{position:fixed;inset:0;z-index:25;pointer-events:none;opacity:0;" +
+        "background:radial-gradient(circle at 50% 50%,#fff 0,#c4b5fd 8%,rgba(124,58,237,.55) 30%,rgba(5,3,22,.9) 70%);}" +
+      ".warp::before{content:'';position:absolute;inset:-50%;" +
+        "background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.85) 0 .6deg,transparent .6deg 6deg);" +
+        "-webkit-mask:radial-gradient(circle,transparent 8%,#000 60%);mask:radial-gradient(circle,transparent 8%,#000 60%);}" +
+      ".warp.on{animation:warp-in .55s ease-in forwards}.warp.off{animation:warp-out .7s ease-out forwards}" +
+      ".warp.on::before{animation:warp-spin .55s linear forwards}" +
+      "@keyframes warp-in{from{opacity:0}to{opacity:1}}@keyframes warp-out{from{opacity:1}to{opacity:0}}" +
+      "@keyframes warp-spin{from{transform:scale(.4) rotate(0)}to{transform:scale(1.6) rotate(40deg)}}" +
+      ".pname{position:fixed;z-index:9;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);margin:0;padding:8px 20px;" +
+        "border-radius:999px;background:rgba(5,3,22,.72);color:#fff;font-family:var(--head);font-weight:700;font-size:20px;white-space:nowrap;" +
+        "border:2px solid #EC4899;box-shadow:0 0 18px rgba(236,72,153,.55)}" +
+      ".pname.pop{animation:pname .9s var(--ease) both}@keyframes pname{from{opacity:0;transform:translate(-50%,-14px) scale(.9)}to{opacity:1;transform:translate(-50%,0) scale(1)}}" +
+      ".toast{position:fixed;z-index:20;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(92vw,460px);margin:0;" +
+        "padding:12px 18px;border-radius:16px;background:#fff;color:#1B2430;font-family:var(--head);font-weight:700;font-size:17px;line-height:1.5;text-align:center;" +
+        "box-shadow:0 8px 28px rgba(0,0,0,.4);border-bottom:4px solid #7C3AED;animation:pname .35s var(--ease) both}" +
+      "@media (prefers-reduced-motion:reduce){.warp.on,.warp.off,.warp.on::before{animation-duration:.01s}}" +
+      ".tour-top{background:rgba(255,255,255,.94)}";
+    document.head.appendChild(st);
+    var w = document.createElement("div"); w.className = "warp"; w.id = "warp"; w.setAttribute("aria-hidden", "true"); document.body.appendChild(w);
+    var pn = document.createElement("p"); pn.className = "pname"; pn.id = "pname"; pn.hidden = true; pn.setAttribute("aria-live", "polite"); document.body.appendChild(pn);
+  }
+  var toastT = 0;
+  function toast(t) {
+    var old = document.querySelector(".toast"); if (old) old.remove();
+    var d = U.el("p", "toast", t); d.setAttribute("role", "status"); document.body.appendChild(d);
+    clearTimeout(toastT); toastT = setTimeout(function () { d.remove(); }, 3600);
+  }
+
+  /* sounds made in the browser: a low space hum that follows the planet, and a whoosh for the jump */
+  var ac = null, hum = null;
+  function audio() {
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); return ac; } catch (e) { return null; }
+  }
+  function startHum() {
+    var a = audio(); if (!a || hum) return;
+    var g = a.createGain(); g.gain.value = 0; g.connect(a.destination);
+    var o1 = a.createOscillator(), o2 = a.createOscillator(), lfo = a.createOscillator(), lg = a.createGain();
+    o1.type = "sine"; o2.type = "triangle"; o1.frequency.value = PLANETS[0].hz; o2.frequency.value = PLANETS[0].hz * 1.5;
+    lfo.frequency.value = 0.18; lg.gain.value = 0.012; lfo.connect(lg); lg.connect(g.gain);
+    o1.connect(g); o2.connect(g); o1.start(); o2.start(); lfo.start();
+    hum = { g: g, o1: o1, o2: o2 };
+    (function tick() { if (hum) { var tgt = U.isMuted() ? 0 : 0.035; hum.g.gain.value += (tgt - hum.g.gain.value) * 0.08; } requestAnimationFrame(tick); })();
+  }
+  function humTo(p) { if (hum && ac) { hum.o1.frequency.setTargetAtTime(PLANETS[p].hz, ac.currentTime, 0.6); hum.o2.frequency.setTargetAtTime(PLANETS[p].hz * 1.5, ac.currentTime, 0.6); } }
+  function whoosh() {
+    if (U.isMuted()) return; var a = audio(); if (!a) return;
+    var t = a.currentTime, len = Math.floor(a.sampleRate * 1.2), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    var s = a.createBufferSource(); s.buffer = buf;
+    var f = a.createBiquadFilter(); f.type = "bandpass"; f.Q.value = 3;
+    f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(5000, t + 0.55); f.frequency.exponentialRampToValueAtTime(400, t + 1.2);
+    var g = a.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+    s.connect(f); f.connect(g); g.connect(a.destination); s.start(t);
+  }
+
+  function pill(text, color) {
+    var cv = document.createElement("canvas"); cv.width = 640; cv.height = 160;
+    var g = cv.getContext("2d");
+    g.fillStyle = "rgba(5,3,22,.82)"; g.beginPath(); g.roundRect ? g.roundRect(8, 8, 624, 144, 72) : g.rect(8, 8, 624, 144); g.fill();
+    g.lineWidth = 8; g.strokeStyle = color; g.stroke();
+    g.textAlign = "center"; g.textBaseline = "middle"; g.direction = "rtl"; g.fillStyle = "#fff";
+    var fs = 62; do { g.font = "700 " + fs + "px " + HEAD; fs -= 2; } while (g.measureText(text).width > 560 && fs > 26);
+    g.fillText(text, 320, 84);
+    return cv;
+  }
+  function plate(emoji, title, ring) {
+    var cv = document.createElement("canvas"); cv.width = cv.height = 512; var g = cv.getContext("2d");
+    var halo = g.createRadialGradient(256, 256, 170, 256, 256, 256);
+    halo.addColorStop(0, col.rgba(ring, 0.5)); halo.addColorStop(1, col.rgba(ring, 0));
+    g.fillStyle = halo; g.beginPath(); g.arc(256, 256, 256, 0, 7); g.fill();
+    g.fillStyle = C.surface; g.beginPath(); g.arc(256, 256, 200, 0, 7); g.fill();
+    g.lineWidth = 18; g.strokeStyle = ring; g.beginPath(); g.arc(256, 256, 200, 0, 7); g.stroke();
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = '150px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.fillText(emoji, 256, 222);
+    g.direction = "rtl"; g.fillStyle = col.ensure(C.ink, C.surface, 7);
+    var fs = 46; do { g.font = "700 " + fs + "px " + HEAD; fs -= 2; } while (g.measureText(title).width > 330 && fs > 24);
+    g.fillText(title, 256, 345);
+    return cv;
+  }
+  function texPlane(cv, w, h) {
+    var T = AFRAME.THREE, tex = new T.CanvasTexture(cv);
+    if ("colorSpace" in tex) tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4;
+    return { mesh: new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, side: T.DoubleSide })), tex: tex };
+  }
+  function place(yaw, y) {
+    var r = document.createElement("a-entity");
+    r.setAttribute("position", (RADIUS * Math.sin(yaw)).toFixed(3) + " " + (EYE + (y || 0)) + " " + (-RADIUS * Math.cos(yaw)).toFixed(3));
+    r.setAttribute("rotation", "0 " + (-yaw * 180 / Math.PI).toFixed(2) + " 0");
+    return r;
+  }
+  function bob(el, k) { if (!U.reduced()) el.setAttribute("animation__float", "property: position; from: 0 -0.06 0; to: 0 0.06 0; dir: alternate; loop: true; dur: " + (1600 + k * 170) + "; easing: easeInOutSine"); }
+  function hit(el, fn) {
+    el.classList.add("hit");
+    el.addEventListener("click", function () { if (dragMoved < 12) fn(); });
+    el.addEventListener("mouseenter", function () { el.object3D.scale.set(1.12, 1.12, 1.12); scene.canvas && (scene.canvas.style.cursor = "pointer"); });
+    el.addEventListener("mouseleave", function () { el.object3D.scale.set(1, 1, 1); scene.canvas && (scene.canvas.style.cursor = ""); });
+  }
+  function glow(parent, colr, k) {
+    var beam = document.createElement("a-cylinder");
+    beam.setAttribute("radius", "0.025"); beam.setAttribute("height", EYE - 0.7); beam.setAttribute("position", "0 " + (-(EYE - 0.7) / 2 - 0.7) + " 0");
+    beam.setAttribute("material", "shader: flat; transparent: true; opacity: 0.55; color: " + colr); parent.appendChild(beam);
+    var pad = document.createElement("a-ring");
+    pad.setAttribute("radius-inner", "0.35"); pad.setAttribute("radius-outer", "0.5"); pad.setAttribute("rotation", "-90 0 0");
+    pad.setAttribute("position", "0 " + (-EYE + 0.03) + " 0");
+    pad.setAttribute("material", "shader: flat; transparent: true; opacity: 0.8; color: " + colr);
+    if (!U.reduced()) pad.setAttribute("animation__pulse", "property: scale; from: 0.8 0.8 0.8; to: 1.25 1.25 1.25; dir: alternate; loop: true; dur: 1100; easing: easeInOutSine");
+    parent.appendChild(pad); return { beam: beam, pad: pad };
+  }
+
+  /* fill the world with the hotspots of planet p */
+  function populate(p) {
+    while (world.firstChild) world.removeChild(world.firstChild);
+    marks = []; targets = [];
+    var yS = STY[p], k = stationOf(p), calm = U.reduced();
+    // 1) the station (a question) or, on the last planet, the command centre
+    var root = place(yS), face = document.createElement("a-entity");
+    if (k >= 0) {
+      face.setAttribute("station-badge", "k: " + k); bob(face, k);
+      hit(face, function () { openStation(k); });
+      var gl = glow(root, state.done[k] ? C.ok : C.accent2);
+      marks.push({ k: k, face: face, beam: gl.beam, pad: gl.pad });
+      targets.push({ yaw: yS, kind: "st", k: k });
+    } else {
+      var cp = texPlane(plate("🏆", "مركز القيادة", C.accent), 1.35, 1.35);
+      face.setObject3D("mesh", cp.mesh); bob(face, 2);
+      hit(face, function () {
+        if (state.done.every(Boolean)) { finish(); return; }
+        var left = state.done.filter(function (d) { return !d; }).length;
+        toast("بقيت " + U.ar(left) + " من المحطات. تنقّل بين الكواكب وأجب عنها.");
+      });
+      glow(root, C.accent);
+      targets.push({ yaw: yS, kind: "hq" });
+    }
+    root.appendChild(face); world.appendChild(root);
+    // 2) the light-jump portal to the next planet
+    var yP = yS + 2.5, nx = (p + 1) % NP, pr = place(yP, -0.1), ring = document.createElement("a-torus");
+    ring.setAttribute("radius", "0.55"); ring.setAttribute("radius-tubular", "0.07"); ring.setAttribute("segments-tubular", "40");
+    ring.setAttribute("material", "shader: flat; color: #67E8F9; transparent: true; opacity: .95");
+    if (!calm) ring.setAttribute("animation__spin", "property: rotation; to: 0 0 360; loop: true; dur: 5000; easing: linear");
+    var disc = document.createElement("a-circle"); disc.setAttribute("radius", "0.5");
+    disc.setAttribute("material", "shader: flat; color: #7C3AED; transparent: true; opacity: .6; side: double");
+    if (!calm) disc.setAttribute("animation__p", "property: scale; from: .7 .7 .7; to: 1 1 1; dir: alternate; loop: true; dur: 900; easing: easeInOutSine");
+    var lab = document.createElement("a-entity"), lp = texPlane(pill("⚡ قفزة إلى " + PLANETS[nx].name, "#67E8F9"), 1.6, 0.4);
+    lab.setObject3D("mesh", lp.mesh); lab.setAttribute("position", "0 -0.85 0");
+    var pw = document.createElement("a-entity"); pw.appendChild(ring); pw.appendChild(disc);
+    pw.setAttribute("position", "0 0.1 0"); bob(pw, 4);
+    hit(pw, function () { jump(nx); }); hit(lab, function () { jump(nx); });
+    pr.appendChild(pw); pr.appendChild(lab); world.appendChild(pr);
+    targets.push({ yaw: yP, kind: "portal" });
+    // 3) live orbs: glowing, floating, they react when touched
+    [-1.55, 1.7].forEach(function (off, i) {
+      var orb = place(yS + off, 0.5 + i * 0.5), sp = document.createElement("a-sphere");
+      sp.setAttribute("radius", "0.22"); sp.setAttribute("material", "shader: flat; color: " + (i ? "#F9A8D4" : "#A5F3FC") + "; transparent: true; opacity: .9");
+      var halo = document.createElement("a-sphere"); halo.setAttribute("radius", "0.4");
+      halo.setAttribute("material", "shader: flat; color: #ffffff; transparent: true; opacity: .22");
+      if (!calm) { sp.setAttribute("animation__f", "property: position; from: 0 -0.15 0; to: 0 0.2 0; dir: alternate; loop: true; dur: " + (1300 + i * 400) + "; easing: easeInOutSine");
+        halo.setAttribute("animation__s", "property: scale; from: .8 .8 .8; to: 1.4 1.4 1.4; dir: alternate; loop: true; dur: " + (900 + i * 300) + "; easing: easeInOutSine"); }
+      sp.appendChild(halo);
+      hit(sp, function () {
+        U.sfx.drop(); toast("رائد: " + PLANETS[p].hello);
+        if (!calm) { sp.setAttribute("animation__pop", "property: scale; from: 1.9 1.9 1.9; to: 1 1 1; dur: 450; easing: easeOutBack"); }
+      });
+      orb.appendChild(sp); world.appendChild(orb);
+    });
+  }
+
+  var cur = -1;
+  function arrive(p) {
+    cur = p; sky.setAttribute("src", planetUrl(p)); populate(p); humTo(p);
+    var pn = $("pname"); pn.hidden = false; pn.textContent = PLANETS[p].emoji + " " + PLANETS[p].name + " · " + U.ar(p + 1) + " من " + U.ar(NP);
+    pn.classList.remove("pop"); void pn.offsetWidth; pn.classList.add("pop");
+    dock(); preload((p + 1) % NP);
+  }
+  function jump(p) {
+    if (jumping || p === cur || state.open >= 0) return;
+    jumping = true; whoosh();
+    var w = $("warp"); w.className = "warp on";
+    var wait = new Promise(function (r) { setTimeout(r, U.reduced() ? 120 : 560); });
+    Promise.all([wait, preload(p)]).then(function () {
+      arrive(p); w.className = "warp off";
+      setTimeout(function () { jumping = false; w.className = "warp"; }, U.reduced() ? 120 : 700);
+    });
+  }
+
   function build() {
-    registerBadge();
+    registerBadge(); injectStyle();
     var host = $("scene-host");
     scene = document.createElement("a-scene");
     scene.setAttribute("renderer", "antialias: true; colorManagement: true");
@@ -127,45 +320,16 @@
     scene.setAttribute("loading-screen", "enabled: false");
     scene.setAttribute("device-orientation-permission-ui", "enabled: false");
     scene.setAttribute("cursor", "rayOrigin: mouse; fuse: false");
-    scene.setAttribute("raycaster", "objects: .hit; far: 40");
-    scene.setAttribute("background", "color: " + C.bg);
-    if (AFRAME.components.environment) {
-      var env = document.createElement("a-entity"); env.setAttribute("environment", envAttr()); scene.appendChild(env);
-    } else {
-      var light = document.createElement("a-entity"); light.setAttribute("light", "type: hemisphere; color: #ffffff; groundColor: " + C.bg); scene.appendChild(light);
-      var floor = document.createElement("a-circle"); floor.setAttribute("radius", "40"); floor.setAttribute("rotation", "-90 0 0");
-      floor.setAttribute("color", col.mix(C.bg, C.ok, 0.4)); scene.appendChild(floor);
-    }
+    scene.setAttribute("raycaster", "objects: .hit; far: 60");
+    scene.setAttribute("background", "color: #050316");
+    sky = document.createElement("a-sky"); sky.setAttribute("radius", "60"); sky.setAttribute("material", "shader: flat; color: #ffffff");
+    sky.setAttribute("src", planetUrl(0)); scene.appendChild(sky);
+    world = document.createElement("a-entity"); scene.appendChild(world);
     cam = document.createElement("a-entity");
-    cam.setAttribute("camera", "fov: 70");
+    cam.setAttribute("camera", "fov: 75");
     cam.setAttribute("look-controls", "reverseMouseDrag: false; touchEnabled: true; magicWindowTrackingEnabled: true; pointerLockEnabled: false");
     cam.setAttribute("position", "0 " + EYE + " 0");
     scene.appendChild(cam);
-    var calm = U.reduced();
-    ST.forEach(function (s, k) {
-      var a = angle(k), root = document.createElement("a-entity");
-      root.setAttribute("position", (RADIUS * Math.sin(a)).toFixed(3) + " " + EYE + " " + (-RADIUS * Math.cos(a)).toFixed(3));
-      root.setAttribute("rotation", "0 " + (-a * 180 / Math.PI).toFixed(2) + " 0");
-      var face = document.createElement("a-entity");
-      face.className = "hit"; face.setAttribute("station-badge", "k: " + k);
-      if (!calm) face.setAttribute("animation__float", "property: position; from: 0 -0.06 0; to: 0 0.06 0; dir: alternate; loop: true; dur: " + (1600 + k * 170) + "; easing: easeInOutSine");
-      root.appendChild(face);
-      var beam = document.createElement("a-cylinder");
-      beam.setAttribute("radius", "0.025"); beam.setAttribute("height", EYE - 0.7); beam.setAttribute("position", "0 " + (-(EYE - 0.7) / 2 - 0.7) + " 0");
-      beam.setAttribute("material", "shader: flat; transparent: true; opacity: 0.55; color: " + C.accent2);
-      root.appendChild(beam);
-      var pad = document.createElement("a-ring");
-      pad.setAttribute("radius-inner", "0.35"); pad.setAttribute("radius-outer", "0.5"); pad.setAttribute("rotation", "-90 0 0");
-      pad.setAttribute("position", "0 " + (-EYE + 0.03) + " 0");
-      pad.setAttribute("material", "shader: flat; transparent: true; opacity: 0.8; color: " + C.accent2);
-      if (!calm) pad.setAttribute("animation__pulse", "property: scale; from: 0.8 0.8 0.8; to: 1.25 1.25 1.25; dir: alternate; loop: true; dur: 1100; easing: easeInOutSine");
-      root.appendChild(pad);
-      face.addEventListener("click", function () { if (dragMoved < 12) openStation(k); });
-      face.addEventListener("mouseenter", function () { face.object3D.scale.set(1.12, 1.12, 1.12); scene.canvas && (scene.canvas.style.cursor = "pointer"); });
-      face.addEventListener("mouseleave", function () { face.object3D.scale.set(1, 1, 1); scene.canvas && (scene.canvas.style.cursor = ""); });
-      marks.push({ root: root, face: face, beam: beam, pad: pad });
-      scene.appendChild(root);
-    });
     host.appendChild(scene);
     scene.addEventListener("loaded", function () {
       $("loading").hidden = true;
@@ -175,9 +339,8 @@
       var cv = scene.canvas, sx = 0, sy = 0;
       cv.addEventListener("pointerdown", function (e) { sx = e.clientX; sy = e.clientY; dragMoved = 0; });
       cv.addEventListener("pointermove", function (e) { if (e.buttons || e.pointerType === "touch") dragMoved = Math.max(dragMoved, Math.hypot(e.clientX - sx, e.clientY - sy)); });
-      dock(); radarLoop();
+      arrive(0); radarLoop(); startHum();
     });
-    update();
   }
   function registerBadge() {
     if (AFRAME.components["station-badge"]) return;
@@ -195,42 +358,33 @@
     });
   }
 
-  /* heading on the radar + chips that turn the view to a station */
+  /* radar: where the station and the portal are, relative to where you look */
   function yaw() { return cam ? cam.object3D.rotation.y : 0; }
   function radarLoop() {
     var g = $("r-dots");
     (function frame() {
       var y = yaw(), html = "";
-      ST.forEach(function (_, k) {
-        var b = angle(k) + y, x = 50 + 34 * Math.sin(b), yy = 50 - 34 * Math.cos(b);
-        html += '<circle class="dot" cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="7" fill="' + (state.done[k] ? C.ok : C.accent2) + '"/>';
+      targets.forEach(function (t) {
+        var b = t.yaw + y, x = 50 + 34 * Math.sin(b), yy = 50 - 34 * Math.cos(b);
+        var c = t.kind === "portal" ? "#22D3EE" : (t.kind === "st" && state.done[t.k]) ? C.ok : C.accent2;
+        html += '<circle class="dot" cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="7" fill="' + c + '"/>';
       });
       g.innerHTML = html;
       requestAnimationFrame(frame);
     })();
   }
-  function turnTo(k, then) {
-    var lc = cam && cam.components["look-controls"];
-    if (!lc || !lc.yawObject) return then && then();
-    var from = lc.yawObject.rotation.y, to = -angle(k);
-    var d = ((to - from + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
-    var t0 = performance.now(), dur = U.reduced() ? 1 : 600, p0 = lc.pitchObject.rotation.x;
-    (function step(now) {
-      var t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
-      lc.yawObject.rotation.y = from + d * e;
-      lc.pitchObject.rotation.x = p0 * (1 - e);
-      if (t < 1) requestAnimationFrame(step); else if (then) then();
-    })(t0);
-  }
+  /* the dock: one chip per planet */
   function dock() {
     var d = $("dock"); d.innerHTML = "";
-    ST.forEach(function (s, k) {
-      var b = U.el("button", "chip" + (state.done[k] ? " done" : ""));
-      b.type = "button"; b.setAttribute("aria-label", "المحطة " + (k + 1) + ": " + s.title + (state.done[k] ? "، تمّت" : ""));
+    PLANETS.forEach(function (pl, p) {
+      var k = stationOf(p), dn = k >= 0 && state.done[k];
+      var b = U.el("button", "chip" + (dn ? " done" : "") + (p === cur ? " here" : ""));
+      b.type = "button"; b.setAttribute("aria-label", pl.name + (k >= 0 ? "، المحطة " + (k + 1) + (dn ? "، تمّت" : "") : "، مركز القيادة") + (p === cur ? "، أنت هنا" : ""));
       b.innerHTML = '<span class="emoji" aria-hidden="true"></span><span class="n" aria-hidden="true"></span>';
-      b.firstChild.textContent = s.emoji || EMO;
-      if (state.done[k]) b.lastChild.innerHTML = U.ICON.check; else b.lastChild.textContent = U.ar(k + 1);
-      b.addEventListener("click", function () { turnTo(k, function () { openStation(k); }); });
+      b.firstChild.textContent = pl.emoji;
+      if (dn) b.lastChild.innerHTML = U.ICON.check; else b.lastChild.textContent = U.ar(p + 1);
+      if (p === cur) b.style.boxShadow = "0 0 0 4px #EC4899";
+      b.addEventListener("click", function () { jump(p); });
       d.appendChild(b);
     });
   }
@@ -262,8 +416,8 @@
     $("count").textContent = U.ar(c) + " من " + U.ar(total);
     if (state.mode === "3d") {
       dock();
-      marks.forEach(function (m, k) {
-        var bc = m.face.components["station-badge"]; if (bc && bc.tex) bc.redraw();
+      marks.forEach(function (m) {
+        var k = m.k, bc = m.face.components["station-badge"]; if (bc && bc.tex) bc.redraw();
         var colr = state.done[k] ? C.ok : C.accent2;
         m.beam.setAttribute("material", "color", colr); m.pad.setAttribute("material", "color", colr);
       });

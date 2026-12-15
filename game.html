@@ -1,77 +1,11 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>لعبة المسار</title>
-<meta name="description" content="لعبة قصيرة بالسحب والترتيب: اجمع النجوم في كل مرحلة">
-<meta name="theme-color" content="#f3f7fb">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" data-fonts href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap">
-<link rel="stylesheet" href="common.css?v=241ab79b">
-<link rel="stylesheet" href="game.css?v=bbe2e173">
-<link rel="stylesheet" href="enhance3d.css?v=dc648d61">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>حجرة حمولة المركبة (VR)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url=vr.html"><link rel="canonical" href="vr.html">
+<script>location.replace("vr.html" + location.search);</script><link rel="stylesheet" href="enhance3d.css?v=dc648d61">
 </head>
-<body>
-<div class="deco" id="deco" aria-hidden="true"></div>
-<main class="wrap">
-
-  <header class="top">
-    <p class="brand" data-brand></p>
-    <button class="icon-btn" id="mute" type="button"></button>
-  </header>
-
-  <!-- intro -->
-  <section id="intro" aria-labelledby="i-title">
-    <div class="hero">
-      <span class="emoji big" id="i-emoji" aria-hidden="true"></span>
-      <p class="kicker" id="i-kicker"></p>
-      <h1 class="h1" id="i-title"></h1>
-      <p class="lead" id="i-lead"></p>
-    </div>
-    <div class="hello">
-      <span class="who emoji" id="i-who" aria-hidden="true"></span>
-      <p class="bubble" id="i-hello"></p>
-    </div>
-    <ol class="how" id="i-how"></ol>
-    <button class="btn block" id="go" type="button">ابدأ اللعب <span class="arrow" aria-hidden="true">←</span></button>
-  </section>
-
-  <!-- play -->
-  <section id="play" hidden>
-    <div class="hud">
-      <div class="grow" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><circle class="g-bg" cx="50" cy="50" r="44"/><circle class="g-fg" id="g-arc" cx="50" cy="50" r="44"/></svg>
-        <span class="emoji" id="g-emoji"></span>
-      </div>
-      <div class="hud-text">
-        <p class="hud-level" id="h-level"></p>
-        <p class="hud-stars"><span class="emoji" aria-hidden="true">⭐</span> <b id="h-stars">٠</b> <span id="h-stars-of"></span></p>
-        <ol class="lv-dots" id="h-dots" aria-hidden="true"></ol>
-      </div>
-    </div>
-    <article class="card level" id="level">
-      <span class="pill" id="l-kind"></span>
-      <h2 class="prompt" id="l-prompt"></h2>
-      <p class="say" id="l-say" aria-live="polite"></p>
-      <div id="board"></div>
-    </article>
-  </section>
-
-  <section id="missing" hidden class="card center">
-    <h1 style="font-size:24px">لا توجد لعبة لهذا المسار</h1>
-    <p>افتح الرابط من الكتاب كما هو.</p>
-  </section>
-
-</main>
-<noscript><p class="noscript">تحتاج اللعبة إلى تشغيل JavaScript في المتصفح.</p></noscript>
-<script src="data.js?v=f6db0ca6"></script>
-<script src="common.js?v=ac6b566b"></script>
-<script src="game.js?v=fa202bca"></script>
-<script src="lab-data.js?v=2407eb27"></script>
+<body><p><a href="vr.html">افتح حجرة حمولة المركبة (VR)</a></p><script src="lab-data.js?v=2407eb27"></script>
 <script src="solid3d.js?v=b1dacac2"></script>
 <script src="enhance3d.js?v=eb639c15"></script>
 <script src="gamefx.js?v=c22d279d"></script>
-</body>
-</html>
+</body></html>

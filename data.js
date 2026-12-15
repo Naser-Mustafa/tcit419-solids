@@ -599,7 +599,7 @@ window.SITE = {
    "activity": {
     "title": "حمّل المركبة",
     "tech": "game",
-    "tech_label": "التلعيب (Gamification)",
+    "tech_label": "الواقع الافتراضي (VR)",
     "levels": [
      {
       "type": "choose",
