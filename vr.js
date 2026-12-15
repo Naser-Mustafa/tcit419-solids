@@ -224,8 +224,8 @@
   function finish() {
     clearStage(); bubble.setAttribute("visible", false); S.busy = true; var max = D.levels.length * 3;
     setPrompt("انطلقت المركبة! أنت جاهز لنشاط الهدف."); say("انطلقت المركبة! أنت جاهز لنشاط الهدف.");
-    setBubble("النجوم: " + ar(S.stars) + " من " + ar(max) + " · الوقت: " + fmt(S.time), "ok");
-    var res = surface(2.6, 1.0, 256, textBox("النتيجة: " + ar(S.stars) + " من " + ar(max) + " نجمة · الوقت: " + fmt(S.time), { px: 70, line: "#FBBF24" }), { position: "0 1.65 -2.8" });
+    setBubble("النجوم: " + ar(S.stars) + " من " + ar(max) + "، الوقت: " + fmt(S.time), "ok");
+    var res = surface(2.6, 1.0, 256, textBox("النتيجة: " + ar(S.stars) + " من " + ar(max) + " نجمة، الوقت: " + fmt(S.time), { px: 70, line: "#FBBF24" }), { position: "0 1.65 -2.8" });
     stage.appendChild(res);
     var b1 = surface(1.5, 0.5, 256, textBox("العب مرة أخرى", { line: "#EC4899", px: 60 }), { position: "0.9 0.75 -2.8" }); hit(b1);
     var b2 = surface(1.8, 0.5, 256, textBox("نشاط التقييم", { line: "#15803D", px: 60 }), { position: "-1.0 0.75 -2.8" }); hit(b2);

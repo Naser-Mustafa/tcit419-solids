@@ -127,7 +127,7 @@
     toastBox.appendChild(c);
     var t = el("div", "");
     t.appendChild(el("b", "", S3.NAMES[shape]));
-    t.appendChild(el("span", "", "أوجه مستوية: " + (U.ar ? U.ar(F.flat) : F.flat) + " · رؤوس: " + (U.ar ? U.ar(F.vertices) : F.vertices) + " · " + F.rolls));
+    t.appendChild(el("span", "", "أوجه مستوية: " + (U.ar ? U.ar(F.flat) : F.flat) + "، رؤوس: " + (U.ar ? U.ar(F.vertices) : F.vertices) + "، " + F.rolls));
     toastBox.appendChild(t);
     var x = el("button", "toast-x", "×"); x.type = "button"; x.setAttribute("aria-label", "أغلق");
     x.addEventListener("click", function () { toastBox.remove(); toastBox = null; });

@@ -296,7 +296,7 @@
   var cur = -1;
   function arrive(p) {
     cur = p; sky.setAttribute("src", planetUrl(p)); populate(p); humTo(p);
-    var pn = $("pname"); pn.hidden = false; pn.textContent = PLANETS[p].emoji + " " + PLANETS[p].name + " · " + U.ar(p + 1) + " من " + U.ar(NP);
+    var pn = $("pname"); pn.hidden = false; pn.textContent = PLANETS[p].emoji + " " + PLANETS[p].name + " — " + U.ar(p + 1) + " من " + U.ar(NP);
     pn.classList.remove("pop"); void pn.offsetWidth; pn.classList.add("pop");
     dock(); preload((p + 1) % NP);
   }
@@ -431,7 +431,7 @@
     dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true"); dlg.setAttribute("aria-labelledby", "st-q");
     var em = U.el("span", "emoji big", s.emoji || EMO); em.setAttribute("aria-hidden", "true");
     dlg.appendChild(em);
-    dlg.appendChild(U.el("p", "st-num", "المحطة " + U.ar(k + 1) + " · " + s.title));
+    dlg.appendChild(U.el("p", "st-num", "المحطة " + U.ar(k + 1) + ": " + s.title));
     var q = U.el("h2", "", s.question); q.id = "st-q"; dlg.appendChild(q);
     var opts = U.el("div", "options"); opts.setAttribute("role", "group"); opts.setAttribute("aria-labelledby", "st-q");
     var fb = U.el("p", "fb"); fb.hidden = true; fb.setAttribute("aria-live", "polite");
